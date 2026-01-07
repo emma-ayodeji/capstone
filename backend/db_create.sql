@@ -1,0 +1,42 @@
+
+CREATE TABLE Products (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name VARCHAR(100) NOT NULL,
+    description TEXT,
+    price DECIMAL(8,2) NOT NULL,
+    category VARCHAR(50)
+);
+
+CREATE TABLE Services (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name VARCHAR(100) NOT NULL,
+    description TEXT,
+    price DECIMAL(8,2) NOT NULL,
+    duration_minutes INTEGER NOT NULL
+);
+
+CREATE TABLE Product_Service_Relation (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    product_id INTEGER NOT NULL,
+    service_id INTEGER NOT NULL,
+    notes TEXT,
+    FOREIGN KEY (product_id) REFERENCES Products(id) ON DELETE CASCADE,
+    FOREIGN KEY (service_id) REFERENCES Services(id) ON DELETE CASCADE
+);
+
+CREATE TABLE Roles (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name VARCHAR(50) NOT NULL
+);
+
+CREATE TABLE Users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    role_id INTEGER NOT NULL,
+    FOREIGN KEY (role_id) REFERENCES Roles(id)
+);
+
+ALTER TABLE Products ADD COLUMN user_id INTEGER REFERENCES Users(id);
+
+ALTER TABLE Services ADD COLUMN user_id INTEGER REFERENCES Users(id);
